@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeonPulse（霓虹脉冲）— Privacy Policy / 隐私政策</title>
+  <meta name="description" content="NeonPulse (霓虹脉冲) watchOS App Privacy Policy — 100% on-device offline HealthKit processing, zero data collection." />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0d16;
+      --surface-2: #111624;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --magenta: #ff2a85;
+      --cyan: #00f0ff;
+      --violet: #7c5cff;
+      --coral: #ff6a3d;
+      --gold: #ffb800;
+      --green: #22ff88;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 42, 133, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(0, 240, 255, 0.11), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(124, 92, 255, 0.10), transparent 42%),
+        var(--bg);
+      padding: 28px 18px 64px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(10, 13, 22, 0.86);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--magenta), var(--coral), var(--cyan));
+      box-shadow: 0 0 12px rgba(255, 42, 133, 0.75);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 15px;
+      background: linear-gradient(90deg, #ffffff 0%, #f1e3c6 35%, var(--magenta) 72%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(90deg, var(--magenta), var(--violet));
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 42, 133, 0.35);
+    }
+
+    .hero {
+      padding: 30px 26px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(17, 22, 36, 0.94), rgba(10, 13, 22, 0.96));
+      border: 1px solid rgba(255, 42, 133, 0.28);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      margin-bottom: 22px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+
+    .pill-green { border-color: rgba(34, 255, 136, 0.45); color: var(--green); }
+    .pill-cyan { border-color: rgba(0, 240, 255, 0.45); color: var(--cyan); }
+    .pill-magenta { border-color: rgba(255, 42, 133, 0.45); color: var(--magenta); }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-strip strong { color: var(--text); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .summary-card .label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .summary-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .card h2 .num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--cyan);
+    }
+
+    .card p, .card li {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin: 8px 0 10px;
+    }
+
+    .card li strong { color: var(--text); }
+
+    .disclaimer {
+      border-color: rgba(255, 184, 0, 0.42);
+      background: linear-gradient(155deg, rgba(255, 184, 0, 0.08), rgba(10, 13, 22, 0.96));
+    }
+
+    .disclaimer h2 .num {
+      background: rgba(255, 184, 0, 0.14);
+      border-color: rgba(255, 184, 0, 0.45);
+      color: var(--gold);
+    }
+
+    .lang-divider {
+      border: 0;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      margin: 14px 0;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    body[data-lang="zh"] .block-en,
+    body[data-lang="zh"] .lang-divider { display: none; }
+
+    body[data-lang="en"] .block-zh,
+    body[data-lang="en"] .lang-divider { display: none; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 22px 18px; }
+      .card { padding: 18px 16px; }
+      .topbar { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body data-lang="both">
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">NeonPulse · 霓虹脉冲</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" type="button" data-set-lang="both">双语 / Both</button>
+        <button class="lang-btn" type="button" data-set-lang="zh">简体中文</button>
+        <button class="lang-btn" type="button" data-set-lang="en">English</button>
+      </div>
+    </header>
+
+    <section id="top" class="hero">
+      <div class="badge-row">
+        <span class="pill pill-green">Data Not Collected · 零数据收集</span>
+        <span class="pill pill-cyan">100% On-Device · 纯本地离线</span>
+        <span class="pill pill-magenta">watchOS 10+ Standalone</span>
+      </div>
+      <h1>
+        <span class="block-zh">隐私政策</span>
+        <span class="block-en">Privacy Policy</span>
+      </h1>
+      <p class="subtitle">
+        <span class="block-zh">NeonPulse（霓虹脉冲）专为 Apple Watch 打造，所有健康与运动数据仅在您的手表本地读取与计算，绝不上传至任何服务器，也不用于广告、追踪或数据共享。</span>
+        <span class="block-en">NeonPulse is built exclusively for Apple Watch. All health and activity metrics are read and processed 100% locally on your watch—never uploaded to external servers, never tracked, and never shared.</span>
+      </p>
+      <div class="meta-strip">
+        <div><strong>App:</strong> NeonPulse（霓虹脉冲）</div>
+        <div><strong>Effective Date / 生效日期:</strong> 2026-12-05</div>
+        <div><strong>Platform / 平台:</strong> watchOS 10.0+</div>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Privacy highlights">
+      <div class="summary-card">
+        <div class="label" style="color: var(--magenta);">01 · HealthKit Read-Only</div>
+        <p class="block-zh">仅申请 6 项运动与恢复指标的只读权限，不向 Apple 健康写入或修改任何数据。</p>
+        <p class="block-en">Read-only access to 6 fitness &amp; recovery metrics. Never writes or modifies Apple Health records.</p>
+      </div>
+      <div class="summary-card">
+        <div class="label" style="color: var(--cyan);">02 · Zero Servers</div>
+        <p class="block-zh">无自有后端服务器、无用户注册登录、无云端同步数据库，彻底消除泄露风险。</p>
+        <p class="block-en">No custom backend servers, no accounts, and no cloud databases. Your data stays on your wrist.</p>
+      </div>
+      <div class="summary-card">
+        <div class="label" style="color: var(--violet);">03 · Zero Ads &amp; SDKs</div>
+        <p class="block-zh">未集成任何第三方广告、崩溃上报或行为分析 SDK，不追踪跨应用活动。</p>
+        <p class="block-en">No third-party advertising, analytics, or tracking SDKs. Zero cross-app tracking.</p>
+      </div>
+    </section>
+
+    <main>
+      <article class="card">
+        <h2><span class="num">01</span> <span>数据收集声明 / Data Collection Commitment</span></h2>
+        <div class="block-zh">
+          <div class="lang-tag">简体中文</div>
+          <p><strong>NeonPulse（霓虹脉冲）不收集、不传输、不存储、不出售您的任何个人身份信息或健康数据。</strong></p>
+          <p>在 Apple App Store 隐私标签中，本应用如实申报为 <strong>「未收集数据（Data Not Collected）」</strong>。本应用无需注册账号，不收集姓名、手机号、邮箱、设备标识符（IDFA）、精确位置信息或使用行为日志。</p>
+        </div>
+        <hr class="lang-divider" />
+        <div class="block-en">
+          <div class="lang-tag">English</div>
+          <p><strong>NeonPulse does not collect, transmit, store externally, or sell any personal information or health data.</strong></p>
+          <p>Accordingly, the app declares <strong>"Data Not Collected"</strong> on its Apple App Store Privacy Nutrition Label. No user account is required, and we do not collect names, phone numbers, email addresses, advertising identifiers (IDFA), location data, or usage analytics.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">02</span> <span>Apple Health（HealthKit）数据使用说明 / Apple HealthKit Data Usage</span></h2>
+        <div class="block-zh">
+          <div class="lang-tag">简体中文</div>
+          <p>经您明确授权后，本应用仅向 Apple HealthKit 申请以下 <strong>6 项只读（Read-Only）</strong>数据权限，用于在您的 Apple Watch 端本地实时渲染霓虹健康 HUD 仪表盘及官方 WidgetKit 表盘复杂功能：</p>
+          <ul>
+            <li><strong>心率（Heart Rate）与静息心率（Resting Heart Rate）</strong>：展示最新心率（BPM）与心率稳态进度条。</li>
+            <li><strong>步数（Step Count）</strong>：计算今日累计步数与步数目标完成进度。</li>
+            <li><strong>活动能量（Active Energy Burned）</strong>：计算今日活动千卡（KCAL）、60 分段表盘刻度与四档活动评级。</li>
+            <li><strong>心率变异性（HRV · SDNN）与睡眠分析（Sleep Analysis）</strong>：综合评估您的日常恢复指数（REC）。</li>
+          </ul>
+          <p><strong>严格限制承诺：</strong>通过 Apple HealthKit 获取的所有数据仅在设备内存中实时计算与展示，<strong>绝不离开您的设备，绝不上传至任何外部服务器，绝不共享给任何第三方，也绝不用于广告、营销或数据挖掘目的。</strong></p>
+        </div>
+        <hr class="lang-divider" />
+        <div class="block-en">
+          <div class="lang-tag">English</div>
+          <p>With your explicit permission, NeonPulse requests <strong>read-only</strong> access to the following six Apple HealthKit data types solely to calculate and display your neon health HUD and official WidgetKit watch face complications locally on your Apple Watch:</p>
+          <ul>
+            <li><strong>Heart Rate &amp; Resting Heart Rate</strong>: Displays your latest BPM and heart-rate stability gauge.</li>
+            <li><strong>Step Count</strong>: Tracks today's cumulative steps against your daily goal.</li>
+            <li><strong>Active Energy Burned</strong>: Drives the 60-segment radial progress dial and 4-tier activity rank.</li>
+            <li><strong>Heart Rate Variability (SDNN) &amp; Sleep Analysis</strong>: Computes your daily recovery index (REC).</li>
+          </ul>
+          <p><strong>Strict HealthKit Safeguards:</strong> Data accessed via Apple HealthKit is processed strictly on-device. It is <strong>never transmitted off your device, never uploaded to any server, never shared with third parties, and never used for advertising, marketing, or data brokering.</strong></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">03</span> <span>应用内购买（StoreKit 2）/ In-App Purchases</span></h2>
+        <div class="block-zh">
+          <div class="lang-tag">简体中文</div>
+          <p>本应用提供免费下载与可选的「Pro 一次性非消耗型买断解锁」（绝无自动续费订阅）。所有支付、收据验证与「恢复购买」流程均由 <strong>Apple 原生 StoreKit 2 框架</strong>直接通过您的 Apple 账户处理。开发者无法查看、获取或存储您的银行卡、账单地址或 Apple ID 凭证。</p>
+        </div>
+        <hr class="lang-divider" />
+        <div class="block-en">
+          <div class="lang-tag">English</div>
+          <p>NeonPulse is free to download and offers an optional one-time, non-consumable Pro unlock (zero subscriptions). All transactions, entitlement verification, and purchase restoration are handled directly by <strong>Apple's native StoreKit 2 framework</strong> via your Apple Account. The developer never receives or stores your payment card details, billing address, or Apple Account credentials.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">04</span> <span>本地偏好存储与权限撤回 / Local Storage &amp; Your Control</span></h2>
+        <div class="block-zh">
+          <div class="lang-tag">简体中文</div>
+          <ul>
+            <li><strong>本地存储</strong>：您的界面偏好（例如超频铭牌显示模式与表盘复杂功能快照）仅保存在 Apple Watch 本机沙盒存储中。卸载本应用即可立即彻底清除所有本地偏好。</li>
+            <li><strong>随时撤回授权</strong>：您可随时在 iPhone 的「健康 App → 共享 → App → NeonPulse」或 Apple Watch 的「设置 → 健康 → App」中关闭全部或部分 HealthKit 读取权限。关闭后应用仍可正常打开并自动回退至演示态，不会崩溃。</li>
+          </ul>
+        </div>
+        <hr class="lang-divider" />
+        <div class="block-en">
+          <div class="lang-tag">English</div>
+          <ul>
+            <li><strong>On-Device Preferences</strong>: Basic UI settings (such as your preferred top-tier badge label and local complication cache) are stored solely within your watch's local sandbox. Deleting the app immediately removes all local preferences.</li>
+            <li><strong>Revoking Access Anytime</strong>: You may revoke HealthKit permissions at any time on iPhone via <em>Health &gt; Sharing &gt; Apps &gt; NeonPulse</em> or on Apple Watch via <em>Settings &gt; Health &gt; Apps</em>. The app gracefully falls back to a clearly marked DEMO state if permissions are off.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">05</span> <span>儿童隐私保护 / Children's Privacy</span></h2>
+        <div class="block-zh">
+          <div class="lang-tag">简体中文</div>
+          <p>本应用年龄分级为 4+，且不收集任何用户（包括儿童）的个人数据或健康信息。</p>
+        </div>
+        <hr class="lang-divider" />
+        <div class="block-en">
+          <div class="lang-tag">English</div>
+          <p>NeonPulse is rated 4+ and does not collect personal or health information from anyone, including children under 13 (or the applicable age of consent in your jurisdiction).</p>
+        </div>
+      </article>
+
+      <article class="card disclaimer">
+        <h2><span class="num">!</span> <span>非医疗免责声明 / Non-Medical Disclaimer</span></h2>
+        <div class="block-zh">
+          <div class="lang-tag">简体中文</div>
+          <p><strong>NeonPulse（霓虹脉冲）并非医疗器械。</strong>本应用所展示的心率、步数、恢复指数、活动评级及星级状态均基于 Apple HealthKit 数据通过日常健身可视化算法生成，仅供运动激励与个人生活方式参考，不用于诊断、治疗、治愈或预防任何疾病，亦不能替代执业医师或专业医疗机构的建议。如您感到身体不适或有任何健康疑问，请立即咨询专业医疗人员。</p>
+        </div>
+        <hr class="lang-divider" />
+        <div class="block-en">
+          <div class="lang-tag">English</div>
+          <p><strong>NeonPulse is not a medical device.</strong> All metrics, recovery scores, and activity ranks displayed in the app are generated from Apple HealthKit data solely for general fitness motivation, wellness visualization, and entertainment purposes. The app is not intended to diagnose, treat, cure, or prevent any disease or medical condition and should never replace professional medical advice. Always consult a qualified healthcare provider regarding any health concerns.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num">06</span> <span>政策更新与联系我们 / Updates &amp; Contact</span></h2>
+        <div class="block-zh">
+          <div class="lang-tag">简体中文</div>
+          <p>如本应用未来功能调整涉及本隐私政策变更，我们将在本页面更新内容并标明最新生效日期。若您对本隐私政策或数据安全有任何疑问，请通过电子邮件联系开发者：</p>
+          <p><strong>客服邮箱</strong>：<a href="mailto:qingdd67@gmail.com">qingdd67@gmail.com</a></p>
+        </div>
+        <hr class="lang-divider" />
+        <div class="block-en">
+          <div class="lang-tag">English</div>
+          <p>If we ever update this Privacy Policy due to future feature changes, we will post the revised policy on this page with an updated effective date. For any privacy questions, please contact the developer:</p>
+          <p><strong>Contact Email</strong>: <a href="mailto:qingdd67@gmail.com">qingdd67@gmail.com</a></p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div>© 2026 NeonPulse（霓虹脉冲）· Standalone watchOS App</div>
+      <div class="footer-links">
+        <a href="./support.html">Support / 技术支持</a>
+        <a href="#top">Back to Top / 返回顶部</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('[data-set-lang]');
+      function setLang(lang) {
+        document.body.setAttribute('data-lang', lang);
+        buttons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+        });
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-set-lang'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
