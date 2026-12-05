@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeonPulse（霓虹脉冲）— Apple Watch Health HUD</title>
+  <meta name="description" content="NeonPulse (霓虹脉冲) — Luxury Neon Activity & Health HUD for Apple Watch. 100% on-device HealthKit, zero data collection, one-time unlock." />
+  <style>
+    :root { --bg:#000000; --surface:#0a0d16; --border:rgba(255,255,255,0.10); --text:#f8fafc; --muted:#94a3b8; --magenta:#ff2a85; --cyan:#00f0ff; --coral:#ff6a3d; --gold:#ffb800; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px 18px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255,42,133,0.18), transparent 40%),
+        radial-gradient(circle at 82% 16%, rgba(0,240,255,0.15), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(255,106,61,0.12), transparent 45%),
+        var(--bg);
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;
+    }
+    .card {
+      max-width:680px; width:100%; background:rgba(10,13,22,0.92);
+      border:1px solid rgba(255,42,133,0.32); border-radius:22px; padding:36px 30px;
+      box-shadow:0 24px 70px rgba(0,0,0,0.7); text-align:center;
+    }
+    .tag {
+      display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.12em;
+      text-transform:uppercase; color:var(--cyan); border:1px solid rgba(0,240,255,0.38);
+      border-radius:999px; padding:5px 13px; margin-bottom:16px;
+    }
+    h1 {
+      font-size:clamp(28px,5vw,42px); font-weight:900; letter-spacing:0.04em; margin-bottom:10px;
+      background:linear-gradient(90deg,#ffffff 0%,#f1e3c6 34%,var(--magenta) 72%,var(--gold) 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    p { color:var(--muted); font-size:15px; line-height:1.7; margin-bottom:24px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:24px; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; padding:12px 22px;
+      border-radius:12px; font-size:14px; font-weight:800; text-decoration:none;
+      transition:transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform:translateY(-1px); opacity:0.94; }
+    .btn-primary { background:linear-gradient(90deg,var(--magenta),var(--coral)); color:#fff; }
+    .btn-secondary { background:#111624; color:var(--cyan); border:1px solid rgba(0,240,255,0.4); }
+    .meta { font-size:12.5px; color:var(--muted); border-top:1px solid var(--border); padding-top:16px; }
+    .meta a { color:var(--cyan); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="tag">watchOS 10+ Standalone HUD &amp; Complications</div>
+    <h1>NEONPULSE · 霓虹脉冲</h1>
+    <p>
+      专为 Apple Watch 打造的纯黑 OLED 高奢霓虹健康进度 HUD 与官方 WidgetKit 表盘复杂功能。<br/>
+      100% 本地离线 HealthKit 只读计算 · 零追踪零上传 · 一次买断无订阅。
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="./support.html">Support / 使用指南与技术支持</a>
+      <a class="btn btn-secondary" href="./privacy_policy.html">Privacy Policy / 隐私政策</a>
+    </div>
+    <div class="meta">
+      Contact: <a href="mailto:qingdd67@gmail.com">qingdd67@gmail.com</a> · Non-Medical Fitness Reference Only · © 2026 NeonPulse
+    </div>
+  </main>
+</body>
+</html>
