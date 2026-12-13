@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NeonPulse（霓虹脉冲）— Support / 技术支持</title>
-  <meta name="description" content="Official Support Center for NeonPulse (霓虹脉冲) on Apple Watch — setup guide, HealthKit permissions, watch face complications, and one-time Pro restore help." />
+  <meta name="description" content="Official Support Center for NeonPulse (霓虹脉冲) on Apple Watch — setup guide, HealthKit permissions, watch face complications, Smart Stack widgets, and troubleshooting." />
   <style>
     :root {
       --bg: #000000;
@@ -414,8 +414,8 @@
         <span class="block-en">Help &amp; Support Center</span>
       </h1>
       <p class="subtitle">
-        <span class="block-zh">3 步开启 Apple Watch 霓虹健康 HUD、配置官方 WidgetKit 表盘复杂功能，或排查 HealthKit 与 Pro 购买恢复问题。</span>
-        <span class="block-en">Get started in 3 steps: authorize Apple Health, add official WidgetKit complications to your watch face, or troubleshoot Pro purchase restoration.</span>
+        <span class="block-zh">3 步开启 Apple Watch 霓虹健康 HUD、配置官方 WidgetKit 表盘复杂功能与智能叠放小组件，或排查 HealthKit 权限与数据同步问题。</span>
+        <span class="block-en">Get started in 3 steps: authorize Apple Health, add official WidgetKit watch face complications and Smart Stack widgets, or troubleshoot HealthKit sync.</span>
       </p>
     </section>
 
@@ -449,9 +449,9 @@
           <span class="block-zh">添加官方表盘复杂功能</span>
           <span class="block-en">Add Watch Face Complications</span>
         </h3>
-        <p class="block-zh">长按 Apple Watch 现有表盘 → 点 <strong>编辑</strong> → 滑到 <strong>复杂功能</strong> → 选中圆形、矩形、边角或顶部单行槽位 → 滚动找到 <strong>NeonPulse</strong> 即可添加。</p>
+        <p class="block-zh"><strong>表盘复杂功能：</strong>长按 Apple Watch 现有表盘 → 点 <strong>编辑</strong> → 滑到 <strong>复杂功能</strong> → 选中圆形、矩形、边角或顶部单行槽位 → 滚动找到 <strong>霓虹脉冲 / NeonPulse</strong> → 选择 <strong>霓虹脉冲 HUD</strong>。也可在智能叠放中长按点 <strong>+</strong> 添加小组件。</p>
         <hr class="lang-divider" />
-        <p class="block-en">Long-press your watch face &gt; <strong>Edit</strong> &gt; swipe to <strong>Complications</strong> &gt; pick any Circular, Rectangular, Corner, or Inline slot &gt; choose <strong>NeonPulse</strong>.</p>
+        <p class="block-en"><strong>Watch Face Complications:</strong> Long-press your watch face &gt; <strong>Edit</strong> &gt; swipe to <strong>Complications</strong> &gt; pick any Circular, Rectangular, Corner, or Inline slot &gt; choose <strong>NeonPulse</strong> &gt; <strong>NeonPulse HUD</strong>. You can also add it to your Smart Stack by pressing and holding any widget and tapping <strong>+</strong>.</p>
       </div>
     </section>
 
@@ -495,37 +495,37 @@
     <section>
       <details class="faq-item" open>
         <summary>
-          <span class="block-zh">为什么界面右上角显示「DEMO」演示数据？</span>
-          <span class="block-en">Why do I see "DEMO" sample data?</span>
+          <span class="block-zh">为什么部分指标显示「—」或「暂无活动数据」？</span>
+          <span class="block-en">Why do some metrics show "—" or "NO ACTIVITY DATA"?</span>
         </summary>
         <div class="faq-body">
-          <p class="block-zh">当 HealthKit 读取权限尚未开启，或您的 Apple Watch 今日尚未产生任何心率、步数、千卡或睡眠记录时，应用会自动显示带 <strong>DEMO</strong> 标识的演示数据，避免出现空白界面。开启健康权限并佩戴手表活动几分钟后，下滑至第 2 页点击 <strong>刷新（SYNC）</strong> 即可切换为真实体征。</p>
+          <p class="block-zh">NeonPulse 仅展示真实的 Apple HealthKit 数据，不伪造读数。当 HealthKit 读取权限尚未开启，或您的 Apple Watch 今日尚未产生对应的心率、步数、活动能量或睡眠/HRV 记录时，对应位置会安全显示 <strong>—</strong> 或 <strong>暂无活动数据</strong>。请在 iPhone 的 <strong>健康 → 共享 → App → NeonPulse</strong> 中确认全部开关已打开，佩戴手表活动几分钟后，下滑至第 2 页点击 <strong>刷新（SYNC）</strong> 即可更新。</p>
           <hr class="lang-divider" />
-          <p class="block-en">If HealthKit permissions are not enabled yet—or no health samples have been logged today—the app displays clearly labeled <strong>DEMO</strong> values so you never see an empty screen. Grant Health access, wear your watch for a few minutes, then swipe down to Page 2 and tap <strong>SYNC</strong>.</p>
+          <p class="block-en">NeonPulse displays real Apple HealthKit data only. If HealthKit read permissions are not enabled yet—or no heart rate, step, active energy, or sleep/HRV samples have been recorded today—the app safely displays <strong>—</strong> or <strong>NO ACTIVITY DATA</strong>. Enable all switches on iPhone via <strong>Health &gt; Sharing &gt; Apps &gt; NeonPulse</strong>, wear your watch for a few minutes, then swipe down to Page 2 and tap <strong>SYNC</strong>.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary>
-          <span class="block-zh">更换新 Apple Watch 后如何免费恢复 Pro 购买？</span>
-          <span class="block-en">How do I restore my Pro unlock on a new Apple Watch?</span>
+          <span class="block-zh">更换新 Apple Watch 后需要重新付费吗？</span>
+          <span class="block-en">Do I need to pay again on a new Apple Watch?</span>
         </summary>
         <div class="faq-body">
-          <p class="block-zh">确保您的手表登录了原购买所用的同一个 Apple 账户，打开 NeonPulse → 下滑到二级详情页 → 点击底部 <strong>解锁 / PRO</strong> 按钮 → 点击 <strong>恢复购买（Restore Purchase）</strong> 即可通过 Apple StoreKit 2 免费恢复永久权益，不会重复扣费。</p>
+          <p class="block-zh">不需要。NeonPulse 为 App Store 一次付费下载应用，所有功能（4 套霓虹主题、4 种官方 WidgetKit 表盘复杂功能及高阶铭牌切换）下载即全部解锁。在新手表上登录同一个 Apple 账户，前往 App Store 已购项目直接免费重新下载即可。</p>
           <hr class="lang-divider" />
-          <p class="block-en">Make sure your watch is signed into the same Apple Account used for the original purchase. Open NeonPulse &gt; swipe down to Page 2 &gt; tap <strong>PRO</strong> &gt; tap <strong>Restore Purchase</strong>. Apple StoreKit 2 restores your lifetime entitlement at no extra charge.</p>
+          <p class="block-en">No. NeonPulse is a paid-upfront App Store app with all features (4 neon themes, 4 official WidgetKit complications, and top-tier badge styles) unlocked immediately upon download. Sign in with the same Apple Account on your new watch and re-download it for free from your App Store Purchased list.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary>
-          <span class="block-zh">Pro 解锁是订阅制还是买断制？</span>
-          <span class="block-en">Is Pro a subscription or a one-time purchase?</span>
+          <span class="block-zh">NeonPulse 是买断制还是订阅制？有无应用内购买？</span>
+          <span class="block-en">Is NeonPulse a subscription or paid upfront? Are there any In-App Purchases?</span>
         </summary>
         <div class="faq-body">
-          <p class="block-zh"><strong>一次性买断，绝无订阅。</strong>免费版即可体验主仪表盘与四维详情页；升级 Pro 为非消耗型一次性买断，终身有效，不存在月付、年付或自动续费。</p>
+          <p class="block-zh"><strong>一次性付费买断，无任何应用内购买或订阅。</strong>从 App Store 下载即完整包含全部 4 套主题与 4 种表盘复杂功能，不存在月付、年付、自动续费或额外付费墙。</p>
           <hr class="lang-divider" />
-          <p class="block-en"><strong>One-time purchase only—never a subscription.</strong> Upgrade once via a non-consumable in-app purchase to unlock Pro forever with zero recurring fees.</p>
+          <p class="block-en"><strong>Paid upfront once—zero in-app purchases and zero subscriptions.</strong> Every theme, metric, and WidgetKit complication is unlocked out of the box upon download with no recurring fees or paywalls.</p>
         </div>
       </details>
 
@@ -571,9 +571,9 @@
         <span class="block-zh">需要进一步协助？直接联系开发者</span>
         <span class="block-en">Need More Help? Contact the Developer</span>
       </h2>
-      <p class="block-zh">如遇到表盘复杂功能同步延迟、恢复购买异常或有任何功能建议，欢迎发送邮件至客服邮箱。为了更快定位问题，建议在邮件中附上您的 <strong>Apple Watch 型号（如 Series 10 / Ultra 2）</strong>、<strong>watchOS 版本</strong> 与问题简述，我们通常会在 <strong>48 小时内</strong>回复。</p>
+      <p class="block-zh">如遇到表盘复杂功能同步延迟、HealthKit 权限配置问题或有任何功能建议，欢迎发送邮件至客服邮箱。为了更快定位问题，建议在邮件中附上您的 <strong>Apple Watch 型号（如 Series 10 / Ultra 2）</strong>、<strong>watchOS 版本</strong> 与问题简述，我们通常会在 <strong>48 小时内</strong>回复。</p>
       <hr class="lang-divider" />
-      <p class="block-en">Running into an issue with complications, HealthKit sync, or purchase restoration? Email us with your <strong>Apple Watch model</strong>, <strong>watchOS version</strong>, and a brief description—we typically reply within <strong>48 hours</strong>.</p>
+      <p class="block-en">Running into an issue with complications, HealthKit sync, or setup? Email us with your <strong>Apple Watch model</strong>, <strong>watchOS version</strong>, and a brief description—we typically reply within <strong>48 hours</strong>.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="mailto:qingdd67@gmail.com?subject=NeonPulse%20Watch%20Support">
           ✉ qingdd67@gmail.com
