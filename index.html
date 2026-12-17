@@ -1,67 +1,308 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NeonPulse（霓虹脉冲）— Apple Watch Health HUD</title>
-  <meta name="description" content="NeonPulse (霓虹脉冲) — Luxury Neon Activity & Health HUD for Apple Watch. 100% on-device HealthKit, zero data collection, paid upfront with no in-app purchases or subscriptions." />
+  <title>NeonPulse — Miami Sunset Neon Health HUD for Apple Watch</title>
+  <meta name="description" content="Miami sunset neon health HUD and official WidgetKit complications for Apple Watch. Live HealthKit BPM, steps, calories &amp; recovery. One-time purchase, zero subscriptions, 100% on-device." />
   <style>
-    :root { --bg:#000000; --surface:#0a0d16; --border:rgba(255,255,255,0.10); --text:#f8fafc; --muted:#94a3b8; --magenta:#ff2a85; --cyan:#00f0ff; --coral:#ff6a3d; --gold:#ffb800; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body {
-      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px 18px;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255,42,133,0.18), transparent 40%),
-        radial-gradient(circle at 82% 16%, rgba(0,240,255,0.15), transparent 38%),
-        radial-gradient(circle at 50% 95%, rgba(255,106,61,0.12), transparent 45%),
-        var(--bg);
-      color:var(--text);
-      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;
+    :root {
+      --bg: #000000;
+      --surface: #11071b;
+      --surface-alt: #1a1628;
+      --border: #33294d;
+      --magenta: #ff2a85;
+      --coral: #ff6a3d;
+      --gold: #ffb800;
+      --cyan: #00f0ff;
+      --violet: #8b5cf6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
-    .card {
-      max-width:680px; width:100%; background:rgba(10,13,22,0.92);
-      border:1px solid rgba(255,42,133,0.32); border-radius:22px; padding:36px 30px;
-      box-shadow:0 24px 70px rgba(0,0,0,0.7); text-align:center;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% -10%, rgba(255, 42, 133, 0.22), transparent 52%),
+                  radial-gradient(circle at 85% 90%, rgba(0, 240, 255, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+      flex: 1;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(51, 41, 77, 0.65);
+    }
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      font-size: 0.95rem;
+      background: linear-gradient(90deg, var(--magenta), var(--coral), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.18s ease;
+    }
+    nav a:hover { color: var(--cyan); }
+    .hero {
+      text-align: center;
+      padding: 52px 12px 36px;
     }
     .tag {
-      display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.12em;
-      text-transform:uppercase; color:var(--cyan); border:1px solid rgba(0,240,255,0.38);
-      border-radius:999px; padding:5px 13px; margin-bottom:16px;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      margin-bottom: 20px;
     }
     h1 {
-      font-size:clamp(28px,5vw,42px); font-weight:900; letter-spacing:0.04em; margin-bottom:10px;
-      background:linear-gradient(90deg,#ffffff 0%,#f1e3c6 34%,var(--magenta) 72%,var(--gold) 100%);
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      font-size: clamp(2.8rem, 7vw, 4.4rem);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #ffffff 0%, #fff1da 38%, #ff6a3d 66%, #ff2a85 88%, #ffb800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
     }
-    p { color:var(--muted); font-size:15px; line-height:1.7; margin-bottom:24px; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:24px; }
+    .lead {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+      font-size: 1.06rem;
+    }
+    .lead strong { color: var(--text); }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
     .btn {
-      display:inline-flex; align-items:center; justify-content:center; padding:12px 22px;
-      border-radius:12px; font-size:14px; font-weight:800; text-decoration:none;
-      transition:transform 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.16s ease, opacity 0.16s ease, border-color 0.16s ease;
     }
-    .btn:hover { transform:translateY(-1px); opacity:0.94; }
-    .btn-primary { background:linear-gradient(90deg,var(--magenta),var(--coral)); color:#fff; }
-    .btn-secondary { background:#111624; color:var(--cyan); border:1px solid rgba(0,240,255,0.4); }
-    .meta { font-size:12.5px; color:var(--muted); border-top:1px solid var(--border); padding-top:16px; }
-    .meta a { color:var(--cyan); text-decoration:none; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-store {
+      background: linear-gradient(90deg, var(--magenta), var(--coral), var(--gold));
+      color: #000000;
+    }
+    .btn-primary {
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .pill-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pill-strip span {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(26, 22, 40, 0.85);
+      border: 1px solid rgba(51, 41, 77, 0.7);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(17, 7, 27, 0.95), rgba(10, 6, 18, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .k-vital { color: var(--magenta); }
+    .k-stamina { color: var(--cyan); }
+    .k-armor { color: var(--violet); }
+    .k-heat { color: var(--gold); }
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .themes-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .themes-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .themes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .theme-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    footer.meta {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(51, 41, 77, 0.65);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer.meta a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="tag">watchOS 10+ Standalone HUD &amp; Complications</div>
-    <h1>NEONPULSE · 霓虹脉冲</h1>
-    <p>
-      专为 Apple Watch 打造的纯黑 OLED 高奢霓虹健康进度 HUD 与官方 WidgetKit 表盘复杂功能。<br/>
-      100% 本地离线 HealthKit 只读计算 · 零追踪零上传 · 一次付费下载全功能内置，无内购无订阅。
-    </p>
-    <div class="actions">
-      <a class="btn btn-primary" href="./support.html">Support / 使用指南与技术支持</a>
-      <a class="btn btn-secondary" href="./privacy_policy.html">Privacy Policy / 隐私政策</a>
-    </div>
-    <div class="meta">
-      Contact: <a href="mailto:qingdd67@gmail.com">qingdd67@gmail.com</a> · Non-Medical Fitness Reference Only · © 2026 NeonPulse
-    </div>
-  </main>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">NEONPULSE</a>
+      <nav aria-label="Primary">
+        <a href="./support.html">Setup &amp; Support</a>
+        <a href="./privacy_policy.html">Privacy Policy</a>
+        <a href="https://apps.apple.com/us/app/id6843590129" target="_blank" rel="noopener noreferrer">App Store</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="tag">watchOS 10+ Standalone HUD &amp; Complications</div>
+        <h1>NEONPULSE</h1>
+        <p class="lead">
+          A pure-black OLED Miami sunset neon health HUD and official WidgetKit complication suite built exclusively for Apple Watch.<br />
+          <strong>100% on-device HealthKit telemetry · Zero tracking, zero servers · Pay once, own every theme &amp; complication forever.</strong>
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-store" href="https://apps.apple.com/us/app/id6843590129" target="_blank" rel="noopener noreferrer">View on App Store</a>
+          <a class="btn btn-primary" href="./support.html">Setup &amp; Support</a>
+          <a class="btn btn-secondary" href="./privacy_policy.html">Privacy Policy</a>
+        </div>
+
+        <div class="pill-strip">
+          <span>One-Time Purchase · No Subscriptions</span>
+          <span>Zero In-App Purchases</span>
+          <span>4-Star Activity Ranks</span>
+          <span>Always-On Display Ready</span>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="4-Corner Live Health Telemetry">
+        <article class="card">
+          <div class="card-kicker k-vital">VITAL (HR)</div>
+          <h2>Heart &amp; Pulse</h2>
+          <p>Live Apple Watch heart rate and resting heart rate stability gauge rendered in high-contrast neon magenta.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker k-stamina">STAMINA (STEP)</div>
+          <h2>Daily Steps</h2>
+          <p>Tracks your daily movement progress in electric cyan with 5-segment blade-slanted tactical bars.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker k-armor">ARMOR (REC)</div>
+          <h2>Recovery Armor</h2>
+          <p>Computed locally on-device from Heart Rate Variability (HRV SDNN) and Sleep Analysis—never simulated.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker k-heat">HEAT (KCAL)</div>
+          <h2>Active Energy &amp; 4-Star Rank</h2>
+          <p>Drives the 60-segment sunset ring and escalates your rank from I · IDLE up to IV · WICKED / RAMPAGE.</p>
+        </article>
+      </section>
+
+      <section class="themes-box" aria-label="Included Neon Themes">
+        <div>
+          <div class="themes-title">All 4 Neon Themes Included Out of the Box</div>
+          <p style="font-size:0.86rem;color:var(--muted);margin-top:4px;">Crafted for pure-black OLED contrast and official Circular, Rectangular, Corner &amp; Inline complications.</p>
+        </div>
+        <div class="themes-list">
+          <span class="theme-chip">SUNSET DRIVE</span>
+          <span class="theme-chip">NIGHT COAST</span>
+          <span class="theme-chip">CRIMSON HEAT</span>
+          <span class="theme-chip">SOLAR GOLD</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="meta">
+      Support: <a href="mailto:qingdd67@gmail.com">qingdd67@gmail.com</a> · General Fitness Reference Only (Not a Medical Device) · &copy; 2026 NeonPulse
+    </footer>
+  </div>
 </body>
 </html>
